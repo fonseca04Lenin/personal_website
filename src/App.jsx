@@ -8,7 +8,7 @@ const projects = [
   {
     id: 9,
     name: "SMA Crossover Trading Bot",
-    description: "Automated paper trading bot that detects moving-average crossovers and executes orders through Alpaca.",
+    description: "A small program that makes one simple trading decision each morning, on a practice account with pretend money, and writes down exactly why.",
     date: "November 2026",
     tech: ["Python", "pandas", "yfinance", "Alpaca API", "python-dotenv", "macOS launchd"],
     screenshot: "/screenshots/sma-trading-bot.svg",
@@ -32,7 +32,7 @@ const projects = [
   {
     id: 5,
     name: "Paper Trading Arena",
-    description: "A live, newspaper-style website where seven rule-based trading bots race with paper money on real market data, and every trade comes with a plain-English reason.",
+    description: "Think fantasy sports, but the players are trading bots. Seven bots trade pretend money on real stock prices, and every trade comes with a plain-English reason.",
     date: "November 2026",
     tech: ["Rust", "Axum", "sqlx", "Python", "FastAPI", "WebSockets", "PostgreSQL", "LISTEN/NOTIFY", "Next.js", "TypeScript", "Alpaca API", "Docker", "Railway", "Neon", "Vercel", "GitHub Actions"],
     images: ["/trading-arena-placeholder.jpg"],
@@ -44,7 +44,7 @@ const projects = [
   {
     id: 1,
     name: "Stock Watchlist",
-    description: "Real-time stock watchlist with live prices from 5+ market data APIs, price alerts, and LLM-powered market analysis.",
+    description: "A website for keeping an eye on stocks: live prices that update on their own, price alerts, news, and an AI assistant you can ask questions.",
     date: "April 2024 - Present",
     tech: ["Python", "Flask", "React", "TypeScript", "WebSockets", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Stripe", "REST APIs", "Railway", "Vercel", "Gunicorn"],
     images: ["/stock-app-placeholder.jpg"],
@@ -56,7 +56,7 @@ const projects = [
   {
     id: 12,
     name: "Peer Service Marketplace",
-    description: "Team capstone: a marketplace to book and pay for local services, with escrow-style payments, reviews, and messaging.",
+    description: "A small TaskRabbit-style site where people offer and book local services, pay through the site, and leave reviews. A team of six built it for a capstone course.",
     date: "April 2026",
     tech: ["React", "Django REST Framework", "Python", "AWS EC2", "Selenium", "Git"],
     screenshot: "/screenshots/peer-service-marketplace.svg",
@@ -67,7 +67,7 @@ const projects = [
   {
     id: 6,
     name: "BERT vs. DistilBERT Sentiment Analysis",
-    description: "Fine-tuning and evaluating transformer models for binary sentiment classification on IMDB movie reviews.",
+    description: "If you shrink an AI model to make it faster, how much accuracy do you lose? I compared two language models at telling positive movie reviews from negative ones.",
     date: "May 2026",
     tech: ["Python", "BERT", "DistilBERT", "Natural Language Processing", "Model Evaluation"],
     screenshot: "/screenshots/transformer-sentiment.svg",
@@ -78,7 +78,7 @@ const projects = [
   {
     id: 7,
     name: "Dispatch — Route Optimizer",
-    description: "Field-service planning prototype with job management, driver assignments, and priority-aware route optimization.",
+    description: "Helps a small crew of drivers or technicians pick the best order to visit the day's jobs, and shows the route and the fuel saved on a map.",
     date: "March 2026",
     tech: ["Python", "Django", "SQLite", "NetworkX", "Leaflet.js", "OpenStreetMap", "OSRM"],
     screenshot: "/screenshots/dispatch-route-optimizer.svg",
@@ -89,7 +89,7 @@ const projects = [
   {
     id: 4,
     name: "Algorithm Visualizer",
-    description: "Interactive educational tool for learning computer science algorithms through step-by-step visual demonstrations",
+    description: "Animates how sorting and searching algorithms work, one step at a time, with a plain-English explanation of each step.",
     date: "September 2025",
     tech: ["React", "TypeScript", "D3.js", "Tailwind CSS", "Vite", "Vercel", "Graph Algorithms", "Sorting Algorithms"],
     images: ["/algorithm-visualizer-placeholder.jpg"],
@@ -101,7 +101,7 @@ const projects = [
   {
     id: 3,
     name: "Personal Portfolio Website",
-    description: "Modern, responsive portfolio website built with React and Vite featuring interactive animations and professional design",
+    description: "The website you're on: my work, projects, and skills in one place, built with React.",
     date: "May 2025",
     tech: ["React", "Vite", "JavaScript", "CSS3", "HTML5", "Vercel Analytics", "Responsive Design", "Modern UI/UX"],
     images: ["/portfolio-website-placeholder.jpg"],
@@ -113,7 +113,7 @@ const projects = [
   {
     id: 11,
     name: "DLR Group AI Data Automation Tool",
-    description: "A Python and Azure OpenAI pipeline that cleans and validates global scheduling datasets, cutting processing time 99% at under 1% error.",
+    description: "A tool that automatically cleans up large, messy scheduling datasets, cutting the processing time by 99% with under 1% errors.",
     date: "January 2025 - May 2025",
     tech: ["Python", "Pandas", "Azure OpenAI", "Data Validation"],
     screenshot: "/screenshots/dlr-data-automation.svg",
@@ -123,7 +123,7 @@ const projects = [
   {
     id: 2,
     name: "UV Index Checker Web App",
-    description: "Interactive web application providing instant UV index updates through geolocation",
+    description: "Tells you how strong the sun is where you are today and for the next week, with simple advice on how to protect yourself.",
     date: "August 2024",
     tech: ["Python", "Flask", "HTML", "CSS", "Jinja2", "RESTful APIs", "JSON", "Geolocation"],
     images: ["/uv-checker-placeholder.jpg"],
