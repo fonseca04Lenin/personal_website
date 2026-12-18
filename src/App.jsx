@@ -178,8 +178,6 @@ const capstoneProjects = [
       { src: "/capstone/earwax-concurrency-view.png", alt: "Concurrency diagram: the Unity main thread and the Haply device thread exchange the latest contact and the current force through two locked shared values", caption: "Concurrency view: the haptic thread and the lock-protected data it shares (diagram I drew for the final report)." },
     ],
     tech: ["Unity 6", "C#", "XPBD", "Position-based dynamics", "Jacobi iteration", "Procedural generation", "Perlin noise", "Virtual reality", "Meta Quest 3", "OpenXR", "Haply Inverse3", "Haptic feedback", "URP", "Git"],
-    github: "https://github.com/EphraimCollins/Capstone_Earwax_Simulator",
-    linkLabel: "Project repository on GitHub",
   },
 ];
 
@@ -1576,9 +1574,11 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
                 ))}
               </div>
               <p className="project-item-stack">{cap.tech.join(' · ')}</p>
-              <div className="project-item-links">
-                <a href={cap.github} target="_blank" rel="noopener noreferrer">{cap.linkLabel || 'Project write-up on GitHub'} <span aria-hidden="true">↗</span></a>
-              </div>
+              {cap.github && (
+                <div className="project-item-links">
+                  <a href={cap.github} target="_blank" rel="noopener noreferrer">Project write-up on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              )}
             </article>
           ))}
         </div>
