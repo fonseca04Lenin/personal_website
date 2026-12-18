@@ -115,6 +115,41 @@ const projects = [
   }
 ];
 
+const capstoneProjects = [
+  {
+    id: 'local-llm',
+    name: "The Harness: Local LLM Quantization, Fine-Tuning & Evaluation",
+    course: "AIML 4970 AI & Machine Learning Capstone",
+    sponsor: "Sponsored by AI-CCORE, University of Nebraska at Omaha",
+    date: "Fall 2026",
+    team: "Team of 4 (Cade Preister, Mohamed Ismail, Elvin Fonseca, Krisha Gurung)",
+    role: "Fine-tuning and evaluation lead (LoRA / QLoRA experiments)",
+    summary: "AI-CCORE builds AI workflows for Nebraska partners whose housing and client records can't leave university servers, and commercial LLM APIs bill per token. Our team built a config-driven benchmarking harness that compresses and fine-tunes open-weight LLMs (Qwen2.5-3B, Qwen2.5-7B, Llama-3.1-8B), runs them on local GPUs, and scores them against a hosted Claude Sonnet reference on a held-out tool-calling evaluation set. The fine-tuned local Qwen2.5-7B beat the hosted API on safety, tool-call accuracy and factual QA, with no per-token cost and the data kept on premises.",
+    stats: [
+      { value: "+43.5 pts", label: "tool-call exact match after QLoRA (28.0% → 71.5%)" },
+      { value: "98.9%", label: "factual lot QA, vs 86.2% for the hosted API" },
+      { value: "63–67%", label: "smaller model weights at 4-bit (AWQ / NF4)" },
+      { value: "3,233", label: "held-out test records per configuration" },
+    ],
+    contributions: [
+      "Ran the LoRA and QLoRA fine-tuning experiments for Qwen2.5-3B and Qwen2.5-7B on a dual NVIDIA RTX 4090 Linux server, including a matched 3B LoRA vs. QLoRA comparison and a domain-data-only ablation.",
+      "Trained the second-round (v2) adapters that fixed tool over-triggering: the 7B QLoRA v2 adapter became the team's best model (74.2% safety gate, 71.5% tool exact match, 98.9% lot QA).",
+      "Merged trained adapters into the base weights and re-quantized the fine-tuned models to 4-bit AWQ and bitsandbytes NF4, measuring how accuracy, VRAM and speed held up after compression.",
+      "Scored every checkpoint on the 828-record dev set and built the comparison tables the team used to pick final adapters before the one-time test-set run.",
+      "Fixed issues in the AWQ quantization branch, wrote the README steps to reproduce the 3B and 7B fine-tuning runs, and drew the system architecture diagram.",
+    ],
+    teamWork: "Team-built: the YAML-driven matrix runner, the bitsandbytes and AWQ quantization pipeline, the deterministic rule-based scorer with paired-bootstrap confidence intervals, and the hosted-model baseline.",
+    images: [
+      { src: "/capstone/local-llm-results.png", alt: "Bar chart: on the 3,233-record test set, Qwen2.5-7B with QLoRA v2 scores 74.2% safety, 71.5% tool exact and 98.9% lot QA, ahead of Claude Sonnet 5.5 at 65.2%, 60.1% and 86.2% and the untuned 7B at 43.4%, 28.0% and 80.0%", caption: "Fine-tuned local 7B vs. the hosted API and the untuned base model (held-out test set)." },
+      { src: "/capstone/local-llm-architecture.png", alt: "Architecture diagram: YAML configs, training data and Hugging Face base models feed a matrix runner and LoRA/QLoRA fine-tuning; each evaluation run loads a model at 16, 8 or 4 bit, generates answers, saves predictions, then scoring, run logs and comparison tables", caption: "System architecture (diagram I drew for the team)." },
+      { src: "/capstone/local-llm-finetuning-table.png", alt: "Table of fine-tuning results for 3B and 7B models: untuned, LoRA v1, QLoRA matched, QLoRA 4k, LoRA domain only, LoRA v2 and QLoRA v2, with safety, tool exact, summary, handwritten and generated scores", caption: "Fine-tuning progression across the adapters I trained (from the team's final presentation)." },
+      { src: "/capstone/local-llm-awq-vs-nf4.png", alt: "Table comparing 4-bit NF4 and 4-bit AWQ for Qwen2.5-3B, Qwen2.5-7B and Llama-3.1-8B on weights, VRAM, speed and quality", caption: "Weight-only NF4 vs. activation-aware AWQ at 4 bits (from the team's final presentation)." },
+    ],
+    tech: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT", "LoRA", "QLoRA", "bitsandbytes (8-bit, NF4)", "AWQ", "LLM fine-tuning", "LLM evaluation", "Tool / function calling", "Qwen2.5", "Llama 3.1", "Claude API", "CUDA", "NVIDIA RTX 4090", "Linux", "YAML", "Git"],
+    github: "https://github.com/fonseca04Lenin/local-llm-quantization-finetuning",
+  },
+];
+
 const skills = {
   "Languages": ["JavaScript", "TypeScript", "Python", "C", "HTML5", "CSS3"],
   "Frontend": ["React", "JavaScript", "TypeScript", "HTML5", "CSS3", "Vue.js", "Angular", "Responsive Design"],
@@ -149,6 +184,7 @@ function App() {
   const aboutRef = useRef(null);
   const workRef = useRef(null);
   const projectsRef = useRef(null);
+  const capstoneRef = useRef(null);
   const skillsRef = useRef(null);
   const certificationsRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -377,6 +413,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               { label: 'Experience', ref: workRef },
               { label: 'Skills', ref: skillsRef },
               { label: 'Projects', ref: projectsRef },
+              { label: 'Capstone', ref: capstoneRef },
               { label: 'Certifications', ref: certificationsRef },
 
             ].map((item, index) => (
@@ -599,6 +636,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               { label: 'Experience', ref: workRef },
               { label: 'Skills', ref: skillsRef },
               { label: 'Projects', ref: projectsRef },
+              { label: 'Capstone', ref: capstoneRef },
               { label: 'Certifications', ref: certificationsRef },
 
             ].map((item, index) => (
@@ -1453,6 +1491,63 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Capstone Projects Section */}
+      <section ref={capstoneRef} id="capstone" className="capstone-section">
+        <div className="project-index">
+          <header className="project-index-head">
+            <h2 className="gradient_text">Capstone Projects</h2>
+            <p>Sponsored team projects, with what I owned on each</p>
+          </header>
+          {capstoneProjects.map((cap) => (
+            <article key={cap.id} className="capstone-card">
+              <div className="project-item-meta">
+                <span>{cap.date}</span>
+                <span>{cap.course}</span>
+              </div>
+              <h3 className="capstone-title">{cap.name}</h3>
+              <p className="capstone-sub">{cap.sponsor} · {cap.team}</p>
+              <p className="capstone-role"><strong>My role:</strong> {cap.role}</p>
+              <p className="capstone-summary">{cap.summary}</p>
+              <dl className="capstone-stats">
+                {cap.stats.map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.value}</dt>
+                    <dd>{s.label}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="capstone-body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul>
+                    {cap.contributions.map((c) => <li key={c}>{c}</li>)}
+                  </ul>
+                  <p className="capstone-team">{cap.teamWork}</p>
+                </div>
+                <figure className="capstone-figure">
+                  <img src={cap.images[0].src} alt={cap.images[0].alt} loading="lazy" />
+                  <figcaption>{cap.images[0].caption}</figcaption>
+                </figure>
+              </div>
+              <div className="capstone-gallery">
+                {cap.images.slice(1).map((img) => (
+                  <figure key={img.src} className="capstone-figure">
+                    <a href={img.src} target="_blank" rel="noopener noreferrer">
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                    </a>
+                    <figcaption>{img.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="project-item-stack">{cap.tech.join(' · ')}</p>
+              <div className="project-item-links">
+                <a href={cap.github} target="_blank" rel="noopener noreferrer">Project write-up on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

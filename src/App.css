@@ -1141,3 +1141,159 @@ nav .gradient_text:hover {
     margin: 0 !important;
   }
 }
+
+/* Capstone Projects */
+.capstone-section {
+  background: #080608;
+  color: #fff;
+  padding: 0 20px 40px;
+  position: relative;
+}
+
+.capstone-card {
+  border: 1px solid rgba(212, 192, 154, 0.15);
+  border-radius: 4px;
+  background: #0f0c0e;
+  padding: 32px;
+}
+
+.capstone-card .project-item-meta {
+  margin-top: 0;
+}
+
+.capstone-title {
+  margin: 10px 0 0;
+  color: #f5edd8;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.capstone-sub {
+  margin: 8px 0 0;
+  color: #8f8172;
+  font-size: 0.9rem;
+}
+
+.capstone-role {
+  margin: 14px 0 0;
+  color: #D4C09A;
+  font-size: 1rem;
+}
+
+.capstone-role strong {
+  color: #f5edd8;
+}
+
+.capstone-summary {
+  margin: 14px 0 0;
+  color: #b0a090;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 900px;
+}
+
+.capstone-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+}
+
+.capstone-stats div {
+  border-top: 1px solid rgba(212, 192, 154, 0.25);
+  padding-top: 12px;
+}
+
+.capstone-stats dt {
+  color: #f5edd8;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.capstone-stats dd {
+  margin: 4px 0 0;
+  color: #8f8172;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.capstone-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+.capstone-body h4 {
+  margin: 0 0 10px;
+  color: #f5edd8;
+  font-size: 1.1rem;
+}
+
+.capstone-body ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #b0a090;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.capstone-body li + li {
+  margin-top: 8px;
+}
+
+.capstone-team {
+  margin: 14px 0 0;
+  color: #8f8172;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.capstone-figure {
+  margin: 0;
+}
+
+.capstone-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid rgba(212, 192, 154, 0.15);
+}
+
+.capstone-figure figcaption {
+  margin-top: 8px;
+  color: #8f8172;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.capstone-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .capstone-card {
+    padding: 20px;
+  }
+
+  .capstone-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capstone-body,
+  .capstone-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .capstone-title {
+    font-size: 1.35rem;
+  }
+}
