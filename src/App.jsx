@@ -148,6 +148,39 @@ const capstoneProjects = [
     tech: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT", "LoRA", "QLoRA", "bitsandbytes (8-bit, NF4)", "AWQ", "LLM fine-tuning", "LLM evaluation", "Tool / function calling", "Qwen2.5", "Llama 3.1", "Claude API", "CUDA", "NVIDIA RTX 4090", "Linux", "YAML", "Git"],
     github: "https://github.com/fonseca04Lenin/local-llm-quantization-finetuning",
   },
+  {
+    id: 'earwax-vr',
+    name: "VR Earwax Simulator: Soft-Body Physics and Procedural Wax for Audiology Training",
+    course: "CSCI 4970 Capstone",
+    sponsor: "Sponsored by Dr. Michelle Hughes, University of Nebraska-Lincoln (Special Education and Communication Disorders)",
+    date: "Fall 2026",
+    team: "Team of 3 (Ashley Spilinek, Ephraim Collins, Elvin Fonseca)",
+    role: "Simulation physics, procedural wax generation and architecture diagrams",
+    summary: "Audiology students learn to clear earwax by practicing on real people, where a mistake can push the wax further into the canal. Our sponsor's lab wanted a virtual place to practice first. The simulator runs in Unity 6 on a Meta Quest 3 with a Haply Inverse3 haptic arm and stylus, so the student sees the ear canal in VR and feels the wax and canal push back on the curette. We continued a previous team's build and worked on how the wax behaves, how it is generated, and how the app is structured and documented.",
+    stats: [
+      { value: "3", label: "constraint solvers rewritten to Jacobi iteration" },
+      { value: "3D", label: "Perlin noise for wax shapes, replacing a 2D approximation" },
+      { value: "3", label: "wax types selectable from the main menu" },
+      { value: "4", label: "architecture views drawn for the final report" },
+    ],
+    contributions: [
+      "Rewrote the distance, collision and adhesion constraint solvers to use Jacobi iteration, so every constraint reads the same particle positions and the corrections are applied together. This is the first step toward running the physics in parallel. After the first version made the wax unstable, I averaged each particle's corrections and added a relaxation factor.",
+      "Extended the procedural wax generator to merge several noise-shaped blobs onto one shared grid, with duplicate cells removed so particles never overlap, and replaced the 2D Perlin approximation with a 3D Perlin noise implementation.",
+      "Tracked down a bug where wax particles started inside the ear canal wall and were launched on the first frame. The generator now skips any cell that would start inside the canal.",
+      "Connected the main menu's wax and blockage choices to the simulation so they change the wax that is generated, and added Escape and R controls to leave or restart a run.",
+      "Drew the deployment, development, execution flow and concurrency diagrams for the team's final report.",
+    ],
+    teamWork: "Team-built: the XPBD cerumen simulation base and canal collision, Haply haptic force feedback, the VR menus and scoring, the custom metaball renderer, the project report, poster and demos.",
+    images: [
+      { src: "/capstone/earwax-deployment-view.png", alt: "Deployment diagram: a Meta Quest 3 headset connects to a Windows PC through Quest Link over a USB cable or Wi-Fi; the PC runs the Unity earwax simulator, which talks over USB to a Haply Inverse3 haptic arm and to a VerseGrip stylus through a wireless USB link", caption: "Deployment view: headset, PC and haptic hardware (diagram I drew for the final report)." },
+      { src: "/capstone/earwax-development-view.png", alt: "Module diagram: Unity scenes, manager and UI scripts, the EarwaxSim simulation core (XPBDSim, constraint solvers, collision objects, procedural wax, haptic manager and rendering) and the external packages they depend on", caption: "Development view: how the code is organized (diagram I drew for the final report)." },
+      { src: "/capstone/earwax-execution-flow-view.png", alt: "Flow diagram: the application flow from start menu to simulation to results, and the twelve steps of one physics update, from predicting positions through the solver loop to sending the haptic message", caption: "Execution flow: the app flow and one physics step (diagram I drew for the final report)." },
+      { src: "/capstone/earwax-concurrency-view.png", alt: "Concurrency diagram: the Unity main thread and the Haply device thread exchange the latest contact and the current force through two locked shared values", caption: "Concurrency view: the haptic thread and the lock-protected data it shares (diagram I drew for the final report)." },
+    ],
+    tech: ["Unity 6", "C#", "XPBD", "Position-based dynamics", "Jacobi iteration", "Procedural generation", "Perlin noise", "Virtual reality", "Meta Quest 3", "OpenXR", "Haply Inverse3", "Haptic feedback", "URP", "Git"],
+    github: "https://github.com/EphraimCollins/Capstone_Earwax_Simulator",
+    linkLabel: "Project repository on GitHub",
+  },
 ];
 
 const skills = {
@@ -1544,7 +1577,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               </div>
               <p className="project-item-stack">{cap.tech.join(' · ')}</p>
               <div className="project-item-links">
-                <a href={cap.github} target="_blank" rel="noopener noreferrer">Project write-up on GitHub <span aria-hidden="true">↗</span></a>
+                <a href={cap.github} target="_blank" rel="noopener noreferrer">{cap.linkLabel || 'Project write-up on GitHub'} <span aria-hidden="true">↗</span></a>
               </div>
             </article>
           ))}
