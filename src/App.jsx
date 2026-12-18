@@ -32,14 +32,37 @@ const projects = [
   {
     id: 5,
     name: "Paper Trading Arena",
-    description: "A live, newspaper-style website where five rule-based trading bots race with paper money on real market data, and every trade comes with a plain-English reason.",
+    description: "A live, newspaper-style website where seven rule-based trading bots race with paper money on real market data, and every trade comes with a plain-English reason.",
     date: "November 2026",
     tech: ["Rust", "Axum", "sqlx", "Python", "FastAPI", "WebSockets", "PostgreSQL", "LISTEN/NOTIFY", "Next.js", "TypeScript", "Alpaca API", "Docker", "Railway", "Neon", "Vercel", "GitHub Actions"],
     images: ["/trading-arena-placeholder.jpg"],
     screenshot: "/screenshots/Trading-Arena.png",
-    details: "Built an event-driven paper-trading platform end to end. Python workers ingest live Alpaca bars into Postgres, five rule-based bots (a moving-average crossover, a mean-reverting Rubber Band, a Breakout, an Index benchmark and a scorecard-based Analyst) turn them into signals, and a Rust (Axum, sqlx, rust_decimal) execution service applies the risk rules and records each fill, position and cash change in a single database transaction. It is idempotent and refuses to start unless it points at Alpaca's paper endpoint. Plain Postgres LISTEN/NOTIFY streams bar, trade and equity events to a FastAPI WebSocket gateway, so there is no Redis or Kafka. The Next.js front end is laid out as a daily newspaper: a leaderboard (The Form), a trade feed with the reason behind every trade (The Wire), and a backtester (The Handicapper's Desk) that runs the same pure strategy functions as the live workers. Deployed as five Railway services with a Neon database and a Vercel front end, with CI running the Python, Rust and TypeScript tests.",
+    details: "Built an event-driven paper-trading platform end to end. Python workers ingest live Alpaca bars into Postgres, seven rule-based bots (including a moving-average crossover, a mean-reverting Rubber Band, a Breakout and an Index benchmark) turn them into signals, and a Rust (Axum, sqlx, rust_decimal) execution service applies the risk rules and records each fill, position and cash change in a single database transaction. It is idempotent and refuses to start unless it points at Alpaca's paper endpoint. Plain Postgres LISTEN/NOTIFY streams bar, trade and equity events to a FastAPI WebSocket gateway, so there is no Redis or Kafka. The Next.js front end is laid out as a daily newspaper: a leaderboard (The Form), a trade feed with the reason behind every trade (The Wire), and a backtester (The Handicapper's Desk) that runs the same pure strategy functions as the live workers. Deployed as five Railway services with a Neon database and a Vercel front end, with CI running the Python, Rust and TypeScript tests.",
     github: "https://github.com/fonseca04Lenin/bot-trading-arena",
     live: "https://bot-trading-arena.vercel.app"
+  },
+  {
+    id: 1,
+    name: "Stock Watchlist",
+    description: "Real-time stock watchlist with live prices from 5+ market data APIs, price alerts, and LLM-powered market analysis.",
+    date: "April 2024 - Present",
+    tech: ["Python", "Flask", "React", "TypeScript", "WebSockets", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Stripe", "REST APIs", "Railway", "Vercel", "Gunicorn"],
+    images: ["/stock-app-placeholder.jpg"],
+    screenshot: "/screenshots/Stock-Watchlist.png",
+    details: "Started in 2024 as a small Python app and rebuilt in 2026 into a full-stack product. A Flask API pulls live prices from five or more market data APIs with automatic fallback and pushes them to a React and TypeScript front end over WebSockets. Users sign in with Firebase, keep a watchlist in Firestore, set price alerts, read market and company news, and ask an LLM-powered advisor about a stock. Paid subscriptions run through Stripe, and an automated test suite covers the back end. The front end is deployed on Vercel and the API on Railway.",
+    github: "https://github.com/fonseca04Lenin/Project-2",
+    live: "https://www.aistocksage.com/"
+  },
+  {
+    id: 12,
+    name: "Peer Service Marketplace",
+    description: "Team capstone: a marketplace to book and pay for local services, with escrow-style payments, reviews, and messaging.",
+    date: "April 2026",
+    tech: ["React", "Django REST Framework", "Python", "AWS EC2", "Selenium", "Git"],
+    screenshot: "/screenshots/peer-service-marketplace.svg",
+    visualAlt: "Five-step booking flow: find, book, pay into escrow, deliver, review",
+    details: "A six-person team built a marketplace where people offer and book local gig services such as tutoring, handyman work and tech help. Customers list and book services, message providers, pay through the platform with the money held in escrow until the service is delivered (with refunds on cancellation), and leave reviews. The back end is a Django REST API split into bookings, messaging, payments, reviews, services and users apps, the front end is React, and the app runs on an AWS EC2 server with Selenium end-to-end tests. I owned the Git repository and wrote about 70% of the commits.",
+    github: "https://github.com/fonseca04Lenin/peer-service-marketplace"
   },
   {
     id: 6,
@@ -88,6 +111,16 @@ const projects = [
     live: "https://elvinfonseca.com"
   },
   {
+    id: 11,
+    name: "DLR Group AI Data Automation Tool",
+    description: "A Python and Azure OpenAI pipeline that cleans and validates global scheduling datasets, cutting processing time 99% at under 1% error.",
+    date: "January 2025 - May 2025",
+    tech: ["Python", "Pandas", "Azure OpenAI", "Data Validation"],
+    screenshot: "/screenshots/dlr-data-automation.svg",
+    visualAlt: "Raw datasets flowing through a Python and Azure OpenAI pipeline into clean data, with bad records flagged for human review",
+    details: "Built a Python and Pandas pipeline with Azure OpenAI that transforms and validates global scheduling datasets for DLR Group, cutting processing time by 99% with an error rate under 1%. The validation step compares the AI-generated output against the expected schemas and flags malformed or incomplete records for a person to review instead of letting them pass."
+  },
+  {
     id: 2,
     name: "UV Index Checker Web App",
     description: "Interactive web application providing instant UV index updates through geolocation",
@@ -98,20 +131,6 @@ const projects = [
     details: "Designed an interactive web application employing Python and Flask to provide instant UV index updates through geolocation services; streamlined data retrieval process, reducing load times by 60% and increasing user satisfaction. Created an intuitive and user-friendly interface with HTML, CSS, and Jinja2 templating to provide users with clear visual indicators of UV levels using color-coded categories for low, moderate, and high UV indexes. Implemented RESTful API calls to obtain current and forecasted UV index data, leveraging JSON data parsing to handle and display relevant information.",
     github: "https://github.com/fonseca04Lenin/UV-Index-Web-Project",
     live: "https://uv-index-web-project.vercel.app/"
-  },
-  {
-    id: 1,
-    name: "Stock Market App",
-    description: "Real-time portfolio tracker with live stock prices, visual animations, and AI-powered investment advice.",
-    status: "Currently Working On",
-    progress: 85,
-    date: "April 2024 - May 2024",
-    tech: ["Python", "Flask", "Flask-SocketIO", "Flask-CORS", "React 19", "JavaScript", "HTML", "CSS", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Recharts", "WebSockets", "REST APIs", "Railway", "Vercel", "Gunicorn"],
-    images: ["/stock-app-placeholder.jpg"],
-    screenshot: "/screenshots/Stock-Watchlist.png",
-    details: "Spearheaded the conceptualization and development of a stock market app by integrating modules such as Tkinter, Matplotlib, datetime, pickle and an API resulting in a streamlined user experience that improved information retrieval speed by 40%. Executed a systematic timeline for app development, including idea generation, concept creation, building the app with real-time data visualization and user-friendly interface design.",
-    github: "https://github.com/fonseca04Lenin/Project-2",
-    live: "https://www.aistocksage.com/"
   }
 ];
 
@@ -188,7 +207,7 @@ const skills = {
   "Mobile": ["React Native", "Cross-platform Development", "iOS Development"],
   "Tools & Technologies": ["Git", "CI/CD", "GitHub Actions", "Docker", "Postman", "Linux", "Xcode", "Jira", "Excel", "Vite", "Vercel", "Render", "Matplotlib", "Pandas", "Jupyter Notebooks", "API Integration"],
   "Databases": ["Firebase", "MySQL", "PostgreSQL", "MongoDB", "JSON Data Processing"],
-  "Soft Skills": ["Team Collaboration", "Agile Development", "Problem Solving", "Code Review", "Performance Optimization", "Gambling"]
+  "Soft Skills": ["Team Collaboration", "Agile Development", "Problem Solving", "Code Review", "Performance Optimization"]
 };
 
 const excludedHeroCategories = new Set(["Soft Skills"]);
@@ -1006,7 +1025,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               About Me
             </h2>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ddd' }}>
-              I'm Elvin Fonseca, an upcoming senior studying Computer Science at the University of Nebraska Omaha with a deep passion for software engineering. I love turning ideas into real world solutions — whether it's building full stack apps, exploring new technologies, or contributing to projects that make people's lives easier.
+              I'm Elvin Fonseca, a recent graduate of the University of Nebraska Omaha (December 2026) with a Bachelor's degree in Computer Science and a Bachelor's degree in Artificial Intelligence, and a deep passion for software engineering. I love turning ideas into real world solutions — whether it's building full stack apps, exploring new technologies, or contributing to projects that make people's lives easier.
             </p>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ddd', marginTop: '16px' }}>
               I've worked with everything from mobile development to cloud tools, and I'm always eager to learn, improve, and make an impact. My goal is simple: to grow as a developer and help build software that matters.
@@ -1302,7 +1321,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', marginBottom: '18px', padding: '3px 10px', border: '1px solid rgba(196,30,58,0.35)', borderRadius: '2px', fontSize: '0.58rem', letterSpacing: '3px', color: '#C41E3A', fontFamily: 'monospace', textTransform: 'uppercase' }}>
                   <span style={{ width: '4px', height: '4px', background: '#C41E3A', borderRadius: '50%', display: 'inline-block' }} />
-                  Feb 2026 — Present
+                  Feb 2026 — May 2026
                 </div>
 
                 <h3 style={{ fontSize: '1.35rem', marginBottom: '5px', fontWeight: '700', color: '#ede0cc', letterSpacing: '0.3px' }}>
@@ -1487,7 +1506,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
           </header>
           <div className="project-index-grid">
             {projects.map((project, i) => {
-              const showCode = project.github && project.name !== "Stock Market App";
+              const showCode = project.github;
               return (
                 <article key={project.id} className="project-item">
                   <div className="project-item-shot" onClick={() => openProject(project)}>
@@ -1812,7 +1831,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
               {/* Action Buttons */}
               <div className="modal-actions" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                {selectedProject.github && selectedProject.name !== "Stock Market App" && (
+                {selectedProject.github && (
                   <a
                     href={selectedProject.github}
                     target="_blank"
