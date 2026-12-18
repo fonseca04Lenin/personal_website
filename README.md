@@ -1,5 +1,8 @@
 # Personal Website
 
+This is the code behind my portfolio website, elvinfonseca.com, where I list my work experience, projects, skills, and capstone work. It's built with React and Vite and hosted on Vercel.
+
+
 Hey there! This is my personal website built with React and Vite. It's a simple, clean portfolio site where I showcase my work, skills, and a bit about who I am.
 
 ## What's This About?
