@@ -1297,3 +1297,14 @@ nav .gradient_text:hover {
     font-size: 1.35rem;
   }
 }
+
+/* AI tools list in Skills: undo the generic mobile grid rules above */
+div.ai-tools {
+  padding: 0 !important;
+  gap: 14px 28px !important;
+}
+
+div.ai-tools > div {
+  max-width: none !important;
+  margin: 0 !important;
+}

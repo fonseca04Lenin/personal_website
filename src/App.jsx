@@ -6,14 +6,45 @@ import './App.css'
 
 const projects = [
   {
+    id: 13,
+    name: "Omaha Weather Notifier",
+    description: "Sends the Omaha weather to my phone at 6 AM, noon and 5 PM, with storm warnings and a tip on what to wear.",
+    date: "December 2026",
+    tech: ["Node.js", "JavaScript", "croner", "ntfy", "NWS API", "METAR", "Railway"],
+    screenshot: "/screenshots/omaha-weather-notifier.jpg",
+    visualAlt: "Terminal output of the weather notification: 38°F and mostly cloudy in Omaha, with wind, snow chance, forecast and a coat reminder",
+    details: "I wanted the weather on my phone before I leave the house without opening an app, so I built a Node.js worker that runs on Railway and sends a push notification through ntfy three times a day. Current conditions come from the official METAR station at Eppley Airfield, falling back to the National Weather Service, two other local stations and then Open-Meteo, and any reading older than 90 minutes is skipped. Feels-like temperatures use the NWS wind chill and heat index formulas. Active NWS alerts raise the notification's priority so severe weather stands out, and if every source fails it sends a failure notice instead of going silent. A health endpoint shows the last run and the next scheduled ones."
+  },
+  {
+    id: 14,
+    name: "FinancesReminder",
+    description: "Every time I use a credit card, my phone tells me what I spent and how much of my monthly budget is left.",
+    date: "December 2026",
+    tech: ["Python", "FastAPI", "Gmail API", "Google Pub/Sub", "PostgreSQL", "SQLite", "Vercel", "pytest"],
+    screenshot: "/screenshots/finances-reminder.jpg",
+    visualAlt: "Terminal output showing a purchase notification and monthly totals by card, using made-up sample transactions",
+    details: "A personal tool that turns bank alert emails into instant spending notifications. Gmail pushes inbox changes through Google Pub/Sub to a FastAPI app on Vercel, which parses purchase alerts from Amex, Capital One, Chase and Cobalt Credit Union, stores each transaction in Postgres, and sends my phone the amount, the merchant and how much of the monthly budget is gone. Access to Gmail is read-only. Duplicate pushes are ignored, a daily cron job renews the Gmail watch and catches anything missed, and alerts it can't read are flagged instead of dropped. It can also run locally with SQLite. The transactions in the screenshot are sample data."
+  },
+  {
+    id: 15,
+    name: "Bank Queue Simulation",
+    description: "Simulates a busy bank line to show how much the right data structure matters: one version stays fast with a million customers, the other slows to a crawl.",
+    date: "December 2026",
+    tech: ["Python", "Data Structures", "Priority Queues", "Algorithm Analysis", "matplotlib"],
+    screenshot: "/screenshots/bank-queue-sim.jpg",
+    visualAlt: "Charts of running time against number of customers: the unsorted list grows quadratically while the binary heap stays nearly flat",
+    details: "Simulates a bank with several tellers and three customer classes (VIP, Elderly and Regular), where anyone who waits past a patience limit leaves the line. I wrote the event queue twice, as a binary min-heap and as an unsorted list with a linear scan, then timed both as the number of customers doubled. At 16,000 customers the heap took about 0.14 seconds and the list about 15.3, and the heap handled over a million customers in under 17 seconds. Randomized tests confirm both versions give identical results. Built for my CSCI 4100 course.",
+    github: "https://github.com/fonseca04Lenin/csci4100-project4-bank-queue-sim"
+  },
+  {
     id: 9,
     name: "SMA Crossover Trading Bot",
     description: "A small program that makes one simple trading decision each morning, on a practice account with pretend money, and writes down exactly why.",
     date: "November 2026",
     tech: ["Python", "pandas", "yfinance", "Alpaca API", "python-dotenv", "macOS launchd"],
-    screenshot: "/screenshots/sma-trading-bot.svg",
-    visualAlt: "Illustration of SMA20 and SMA50 crossover signals feeding an Alpaca paper trading workflow",
-    details: "Built a configurable Python trading bot that compares 20-day and 50-day simple moving averages using completed daily price data from yfinance. Detects golden and death crosses and submits buy or sell orders through the Alpaca API, using a simulated paper account by default. Includes market-calendar checks, position checks before selling, dry-run support, and detailed decision and order logging. Supports automated weekday execution through macOS launchd. The preview illustrates the strategy rather than historical trading performance.",
+    screenshot: "/screenshots/sma-trading-bot.jpg",
+    visualAlt: "Log from a scheduled bot run: it fetches 100 days of AAPL prices, compares SMA20 with SMA50, finds no crossover and places no trade",
+    details: "Built a configurable Python trading bot that compares 20-day and 50-day simple moving averages using completed daily price data from yfinance. Detects golden and death crosses and submits buy or sell orders through the Alpaca API, using a simulated paper account by default. Includes market-calendar checks, position checks before selling, dry-run support, and detailed decision and order logging. Supports automated weekday execution through macOS launchd. The screenshot shows the log of a real scheduled run, with the account ID and balance hidden.",
     github: "https://github.com/fonseca04Lenin/sma-crossover-trading-bot"
   },
   {
@@ -36,7 +67,8 @@ const projects = [
     date: "November 2026",
     tech: ["Rust", "Axum", "sqlx", "Python", "FastAPI", "WebSockets", "PostgreSQL", "LISTEN/NOTIFY", "Next.js", "TypeScript", "Alpaca API", "Docker", "Railway", "Neon", "Vercel", "GitHub Actions"],
     images: ["/trading-arena-placeholder.jpg"],
-    screenshot: "/screenshots/Trading-Arena.png",
+    screenshot: "/screenshots/arena-daily.jpg",
+    visualAlt: "The Arena Daily front page with a headline, a leaderboard of trading bots and a feed of recent trades with reasons",
     details: "Built an event-driven paper-trading platform end to end. Python workers ingest live Alpaca bars into Postgres, seven rule-based bots (including a moving-average crossover, a mean-reverting Rubber Band, a Breakout and an Index benchmark) turn them into signals, and a Rust (Axum, sqlx, rust_decimal) execution service applies the risk rules and records each fill, position and cash change in a single database transaction. It is idempotent and refuses to start unless it points at Alpaca's paper endpoint. Plain Postgres LISTEN/NOTIFY streams bar, trade and equity events to a FastAPI WebSocket gateway, so there is no Redis or Kafka. The Next.js front end is laid out as a daily newspaper: a leaderboard (The Form), a trade feed with the reason behind every trade (The Wire), and a backtester (The Handicapper's Desk) that runs the same pure strategy functions as the live workers. Deployed as five Railway services with a Neon database and a Vercel front end, with CI running the Python, Rust and TypeScript tests.",
     github: "https://github.com/fonseca04Lenin/bot-trading-arena",
     live: "https://bot-trading-arena.vercel.app"
@@ -48,7 +80,8 @@ const projects = [
     date: "April 2024 - Present",
     tech: ["Python", "Flask", "React", "TypeScript", "WebSockets", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Stripe", "REST APIs", "Railway", "Vercel", "Gunicorn"],
     images: ["/stock-app-placeholder.jpg"],
-    screenshot: "/screenshots/Stock-Watchlist.png",
+    screenshot: "/screenshots/stock-sage.jpg",
+    visualAlt: "Stock Sage home screen with live index prices, an S&P 500 chart and AI research tools",
     details: "Started in 2024 as a small Python app and rebuilt in 2026 into a full-stack product. A Flask API pulls live prices from five or more market data APIs with automatic fallback and pushes them to a React and TypeScript front end over WebSockets. Users sign in with Firebase, keep a watchlist in Firestore, set price alerts, read market and company news, and ask an LLM-powered advisor about a stock. Paid subscriptions run through Stripe, and an automated test suite covers the back end. The front end is deployed on Vercel and the API on Railway.",
     github: "https://github.com/fonseca04Lenin/Project-2",
     live: "https://www.aistocksage.com/"
@@ -59,8 +92,8 @@ const projects = [
     description: "A small TaskRabbit-style site where people offer and book local services, pay through the site, and leave reviews. A team of six built it for a capstone course.",
     date: "April 2026",
     tech: ["React", "Django REST Framework", "Python", "AWS EC2", "Selenium", "Git"],
-    screenshot: "/screenshots/peer-service-marketplace.svg",
-    visualAlt: "Five-step booking flow: find, book, pay into escrow, deliver, review",
+    screenshot: "/screenshots/peer-market.jpg",
+    visualAlt: "Marketplace search page listing local services in Omaha with prices, categories and a location filter, using demo listings",
     details: "A six-person team built a marketplace where people offer and book local gig services such as tutoring, handyman work and tech help. Customers list and book services, message providers, pay through the platform with the money held in escrow until the service is delivered (with refunds on cancellation), and leave reviews. The back end is a Django REST API split into bookings, messaging, payments, reviews, services and users apps, the front end is React, and the app runs on an AWS EC2 server with Selenium end-to-end tests. I owned the Git repository and wrote about 70% of the commits.",
     github: "https://github.com/fonseca04Lenin/peer-service-marketplace"
   },
@@ -70,9 +103,9 @@ const projects = [
     description: "If you shrink an AI model to make it faster, how much accuracy do you lose? I compared two language models at telling positive movie reviews from negative ones.",
     date: "May 2026",
     tech: ["Python", "BERT", "DistilBERT", "Natural Language Processing", "Model Evaluation"],
-    screenshot: "/screenshots/transformer-sentiment.svg",
-    visualAlt: "Illustration of movie reviews passing through BERT and DistilBERT for sentiment classification and evaluation",
-    details: "Fine-tuned BERT and DistilBERT on the IMDB movie review dataset for positive and negative sentiment classification. Compared the models across accuracy, F1 score, parameter count, and training time to explore the tradeoffs between model size and classification performance. Organized the project into data preparation, model, training, and evaluation modules, with figures and an accompanying analysis report. The preview illustrates the comparison workflow without inventing benchmark results.",
+    screenshot: "/screenshots/transformer-sentiment.jpg",
+    visualAlt: "Training output comparing BERT at 92.4% accuracy with DistilBERT at 91.4% accuracy, with parameter counts and training times",
+    details: "Fine-tuned BERT and DistilBERT on the IMDB movie review dataset for positive and negative sentiment classification. Compared the models across accuracy, F1 score, parameter count, and training time to explore the tradeoffs between model size and classification performance. Organized the project into data preparation, model, training, and evaluation modules, with figures and an accompanying analysis report. BERT reached 92.4% accuracy and DistilBERT 91.4%, with 39% fewer parameters and about half the training time.",
     github: "https://github.com/fonseca04Lenin/TransformerNLP"
   },
   {
@@ -81,9 +114,9 @@ const projects = [
     description: "Helps a small crew of drivers or technicians pick the best order to visit the day's jobs, and shows the route and the fuel saved on a map.",
     date: "March 2026",
     tech: ["Python", "Django", "SQLite", "NetworkX", "Leaflet.js", "OpenStreetMap", "OSRM"],
-    screenshot: "/screenshots/dispatch-route-optimizer.svg",
-    visualAlt: "Illustration of an optimized route connecting numbered service stops on a stylized map",
-    details: "Developed a Django prototype for small field-service teams to manage jobs, assign drivers, and plan multi-stop routes. Uses a priority-weighted nearest-neighbor heuristic with geographic distances to order stops, while Leaflet and OSRM provide interactive road-following route maps. Includes job status tracking, driver availability, saved routes, and dashboard summaries. Duration and fuel savings are estimates; live traffic, authentication, and delivery time-window enforcement remain future improvements. The preview is a conceptual route illustration.",
+    screenshot: "/screenshots/dispatch-route-optimizer.jpg",
+    visualAlt: "Dispatch dashboard with job counts, a table of recent jobs with priority and status, and driver availability",
+    details: "Developed a Django prototype for small field-service teams to manage jobs, assign drivers, and plan multi-stop routes. Uses a priority-weighted nearest-neighbor heuristic with geographic distances to order stops, while Leaflet and OSRM provide interactive road-following route maps. Includes job status tracking, driver availability, saved routes, and dashboard summaries. Duration and fuel savings are estimates; live traffic, authentication, and delivery time-window enforcement remain future improvements. The screenshot uses the demo data that ships with the project.",
     github: "https://github.com/fonseca04Lenin/ai-traffic-optimizer"
   },
   {
@@ -93,7 +126,8 @@ const projects = [
     date: "September 2025",
     tech: ["React", "TypeScript", "D3.js", "Tailwind CSS", "Vite", "Vercel", "Graph Algorithms", "Sorting Algorithms"],
     images: ["/algorithm-visualizer-placeholder.jpg"],
-    screenshot: "/screenshots/algorith_visualizer.webm",
+    screenshot: "/screenshots/algorithm-visualizer-run.jpg",
+    visualAlt: "Algorithm Visualizer stepping through bubble sort with a bar chart, playback controls and an explanation of the current step",
     details: "Built a comprehensive algorithm visualization platform that helps students and developers understand fundamental computer science algorithms through interactive demonstrations. Features sorting algorithms (Bubble Sort, Merge Sort, Quick Sort) and graph traversal algorithms (BFS, DFS) with step-by-step execution, real-time highlighting, and customizable input data. Implemented with React 19 and TypeScript for type safety, styled with Tailwind CSS for responsive design, and uses D3.js for advanced graph rendering. The application provides educational value for CS students, coding bootcamp participants, and interview preparation with clear visual feedback and explanations.",
     github: "https://github.com/fonseca04Lenin/collaborative-algorithm-visualizer",
     live: "https://frontend-sandy-six-30.vercel.app/"
@@ -105,7 +139,8 @@ const projects = [
     date: "May 2025",
     tech: ["React", "Vite", "JavaScript", "CSS3", "HTML5", "Vercel Analytics", "Responsive Design", "Modern UI/UX"],
     images: ["/portfolio-website-placeholder.jpg"],
-    screenshot: "/screenshots/personal_web_demonstration.webm",
+    screenshot: "/screenshots/portfolio-site.jpg",
+    visualAlt: "Home page of this portfolio site with the Hello, I'm Elvin heading",
     details: "Designed and developed a fully responsive personal portfolio website from scratch using React and Vite, featuring a modern gradient-based design system, smooth scrolling navigation, and interactive animations. Implemented a dynamic project timeline with modal overlays, mobile-first responsive design, and optimized performance. The site showcases advanced CSS techniques including custom animations, gradient text effects, and glassmorphism design elements. Integrated Vercel Analytics for visitor tracking and deployed with modern web development best practices.",
     github: "https://github.com/fonseca04Lenin/personal_website",
     live: "https://elvinfonseca.com"
@@ -127,7 +162,8 @@ const projects = [
     date: "August 2024",
     tech: ["Python", "Flask", "HTML", "CSS", "Jinja2", "RESTful APIs", "JSON", "Geolocation"],
     images: ["/uv-checker-placeholder.jpg"],
-    screenshot: "/screenshots/Uv-app-video.webm",
+    screenshot: "/screenshots/uv-index.jpg",
+    visualAlt: "Pixel-art 7-day UV forecast with a card for each day showing its UV index and risk level",
     details: "Designed an interactive web application employing Python and Flask to provide instant UV index updates through geolocation services; streamlined data retrieval process, reducing load times by 60% and increasing user satisfaction. Created an intuitive and user-friendly interface with HTML, CSS, and Jinja2 templating to provide users with clear visual indicators of UV levels using color-coded categories for low, moderate, and high UV indexes. Implemented RESTful API calls to obtain current and forecasted UV index data, leveraging JSON data parsing to handle and display relevant information.",
     github: "https://github.com/fonseca04Lenin/UV-Index-Web-Project",
     live: "https://uv-index-web-project.vercel.app/"
@@ -206,9 +242,24 @@ const skills = {
   "Backend": ["Python", "Flask", "Laravel", "Node.js", "PHP", "RESTful APIs", "JSON", "Firebase"],
   "Mobile": ["React Native", "Cross-platform Development", "iOS Development"],
   "Tools & Technologies": ["Git", "CI/CD", "GitHub Actions", "Docker", "Postman", "Linux", "Xcode", "Jira", "Excel", "Vite", "Vercel", "Render", "Matplotlib", "Pandas", "Jupyter Notebooks", "API Integration"],
+  "AI & ML": [], // filled from aiTools below
   "Databases": ["Firebase", "MySQL", "PostgreSQL", "MongoDB", "JSON Data Processing"],
   "Soft Skills": ["Team Collaboration", "Agile Development", "Problem Solving", "Code Review", "Performance Optimization"]
 };
+
+// AI tools with a line on how each one is used. Shown as a list in the Skills section.
+const aiTools = [
+  { name: "GitHub Copilot", use: "AI code review on pull requests and in CI pipelines" },
+  { name: "Codex", use: "Code generation and bug fixes" },
+  { name: "Claude Code", use: "Agentic coding in the terminal: multi-file features, refactors, tests and debugging" },
+  { name: "Cursor", use: "Everyday editing with inline completions and chat about the codebase" },
+  { name: "ChatGPT", use: "Researching concepts, comparing approaches and drafting docs" },
+  { name: "Claude API", use: "Ran the LLM analyst bot in Paper Trading Arena, tested with an eval harness that replays recorded responses" },
+  { name: "Gemini · Groq · Grok APIs", use: "Power Stock Sage's AI research features, falling back to another provider when one fails" },
+  { name: "Hugging Face Transformers · TensorFlow", use: "Fine-tuned BERT and DistilBERT for sentiment analysis (92.4% vs. 91.4% accuracy)" },
+  { name: "scikit-learn", use: "Regression and model evaluation in machine learning coursework" },
+];
+skills["AI & ML"] = aiTools.flatMap((t) => t.name.split(' · '));
 
 const excludedHeroCategories = new Set(["Soft Skills"]);
 const seenHeroSkills = new Set();
@@ -1083,7 +1134,18 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               {/* Vertical rule */}
               <div style={{ width: '1px', alignSelf: 'stretch', background: 'rgba(160, 120, 60, 0.13)', flexShrink: 0, marginRight: '24px' }} />
 
-              {/* Skill chips */}
+              {/* AI tools: name plus how it's used */}
+              {category === "AI & ML" ? (
+                <div className="ai-tools" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '14px 28px', flex: 1, minWidth: 0 }}>
+                  {aiTools.map((tool) => (
+                    <div key={tool.name} style={{ borderLeft: '2px solid rgba(196, 30, 58, 0.35)', paddingLeft: '12px' }}>
+                      <div style={{ color: '#ede0cc', fontSize: '0.84rem', fontWeight: 600, letterSpacing: '0.2px' }}>{tool.name}</div>
+                      <div style={{ color: 'rgba(200, 175, 130, 0.62)', fontSize: '0.78rem', lineHeight: 1.5, marginTop: '3px' }}>{tool.use}</div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+              /* Skill chips */
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', flex: 1 }}>
                 {skillList.map((skill, i) => (
                   <span
@@ -1114,6 +1176,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
                   </span>
                 ))}
               </div>
+              )}
             </div>
           ))}
 
