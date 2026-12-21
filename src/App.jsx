@@ -1265,7 +1265,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', marginBottom: '18px', padding: '3px 10px', border: '1px solid rgba(196,30,58,0.35)', borderRadius: '2px', fontSize: '0.58rem', letterSpacing: '3px', color: '#C41E3A', fontFamily: 'monospace', textTransform: 'uppercase' }}>
                   <span style={{ width: '4px', height: '4px', background: '#C41E3A', borderRadius: '50%', display: 'inline-block' }} />
-                  Aug 2026 — Present
+                  Sep 2026 — Present
                 </div>
 
                 <h3 style={{ fontSize: '1.35rem', marginBottom: '5px', fontWeight: '700', color: '#ede0cc', letterSpacing: '0.3px' }}>
