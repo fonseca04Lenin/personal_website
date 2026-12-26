@@ -1090,7 +1090,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               Hi, I'm Elvin. I just finished two degrees at the University of Nebraska Omaha, in Computer Science and Artificial Intelligence (December 2026), and I'm looking for my first full-time software or AI engineering role. I like building things I'd actually use: a private assistant that runs on my own computer, a league of trading bots, a 3D map of every national park I've visited.
             </p>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ddd', marginTop: '16px' }}>
-              Working in IT, including at the largest school system in Omaha, taught me what it takes to keep technology working for thousands of people, and I bring that care to the software I write. I'm happy to be the newest person on a team, I ask a lot of questions, and I enjoy explaining how things work in plain words. If you're building something interesting, I'd love to hear about it.
+              Working in IT, including at the largest school system in Nebraska, taught me what it takes to keep technology working for thousands of people, and I bring that care to the software I write. I'm happy to be the newest person on a team, I ask a lot of questions, and I enjoy explaining how things work in plain words. If you're building something interesting, I'd love to hear about it.
             </p>
           </div>
         </div>
@@ -1406,11 +1406,11 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
                 </p>
                 <div style={{ height: '1px', background: 'linear-gradient(90deg, rgba(196,30,58,0.25), transparent)', marginBottom: '14px' }} />
                 <p style={{ color: '#7a6a5a', fontSize: '0.8rem', fontStyle: 'italic', marginBottom: '12px', lineHeight: '1.55' }}>
-                  I work for the largest school system in Omaha, Nebraska, managing a fleet of more than 50,000 devices. Primary technology point of contact for one school building, supporting 500+ students and staff daily.
+                  I worked for the largest school system in Nebraska, one that manages more than 50,000 devices. Primary technology point of contact for one school building, supporting 500+ students and staff daily.
                 </p>
                 <ul style={{ color: '#b0a090', fontSize: '0.86rem', lineHeight: '1.65', paddingLeft: 0, listStyle: 'none' }}>
                   {[
-                    'Deploy, configure, and maintain Windows/macOS endpoints, tablets, and network peripherals within a district fleet of more than 50,000 devices.',
+                    'Deploy, configure, and maintain Windows/macOS endpoints, tablets, and network peripherals in a school system that manages more than 50,000 devices.',
                     'Diagnose and resolve hardware/software failures using root-cause analysis, minimizing device downtime.',
                     'Manage hardware and software asset inventory, tracking lifecycle and optimizing resource allocation.',
                     'Maintain secure, up-to-date computing environments by applying patches, updates, and infrastructure improvements.',
