@@ -921,6 +921,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
           loop
           muted
           playsInline
+          poster="/hero-poster.jpg"
           style={{
             position: 'absolute',
             top: 0,
