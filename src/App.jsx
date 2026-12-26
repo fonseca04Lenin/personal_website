@@ -90,7 +90,7 @@ const projects = [
     date: "November 2026",
     tech: ["JavaScript", "MapLibre GL JS", "three.js", "WebGL", "D3.js", "TopoJSON", "Node.js", "Google Maps Timeline", "Esri World Imagery", "AWS Terrain Tiles", "Vercel"],
     images: ["/parks-ive-wandered-placeholder.jpg"],
-    screenshot: "/screenshots/Parks-Ive-Wandered.png",
+    screenshot: "/screenshots/Parks-Ive-Wandered.jpg",
     visualAlt: "3D satellite view of Yellowstone and Grand Teton with glowing park beacons, low-poly pine markers and an orange road-trip route",
     details: "I wanted to see my road trips the way I remember them, so I built a Node.js script that parses my Google Maps Timeline export, runs a point-in-polygon test on the raw GPS points against the NPS boundary polygons of all 63 US national parks, and groups the visits into trips. It found 8 national parks, 20 nature landmarks and 4 other stops across 2 road trips covering about 4,500 miles. Visits from before Timeline existed I dated from photo locations in Google Photos. The script simplifies each route, trims it near home for privacy, and writes everything to a JSON file the map reads; the raw location export never leaves my computer, and hand corrections live in a separate overrides file. On the front end, the map is MapLibre GL JS with Esri World Imagery, AWS terrain elevation tiles, hillshading and sky, so mountains and canyons stand up in 3D. Each place is a low-poly three.js model rendered in a custom WebGL layer, TopoJSON draws the state borders, D3.js handles date formatting, and a soundtrack is synthesized live with the Web Audio API. Clicking a pin flies the camera down into the terrain, shows the visit date and trip day, and draws that trip's route across the landscape. It's a static site deployed on Vercel.",
     github: "https://github.com/fonseca04Lenin/parks-ive-wandered",
@@ -921,6 +921,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
           loop
           muted
           playsInline
+          poster="/hero-poster.jpg"
           style={{
             position: 'absolute',
             top: 0,
