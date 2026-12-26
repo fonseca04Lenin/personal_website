@@ -16,6 +16,32 @@ const projects = [
     details: "ALFRED is a single-user assistant I designed and built end to end. It plans outings around my calendar, budget and travel limit, builds a morning brief, tracks job postings, bills and goals, and answers questions from my own notes and PDFs with the file and page cited. The model, qwen3:8b through Ollama, runs on a 16 GB Mac; an optional cloud model sits behind a monthly spending cap and only ever sees questions with nothing private in them. If the cloud refuses or the cap is reached, the local model answers instead and says why. The AI works through 20 typed tools such as find time on my calendar, check whether I can afford something, and show what I owe next. Anything that changes data first shows a confirmation card, and text from web pages or documents is treated as information, never as instructions. I wrote a benchmark that checks the model on every tool. Latest run: the right tool 57 of 57 times, valid arguments 57 of 57, 0 of 9 invented facts, 0 of 9 obeyed a hostile web page, and a median answer in 4.6 seconds. The benchmark also found two real faults, which I fixed: the model said it had remembered something without actually saving it (0 of 12 correct), and a tool was hidden from a question that needed it. Sending each question only the tools for its topic cut the prompt by a third, from 2,067 to 1,376 tokens. The back end is about 18,700 lines of Python 3.13 with FastAPI and PostgreSQL: 132 API operations, 13 database migrations and a database-backed job queue. The front end is about 11,000 lines of Next.js 16, React 19 and Tailwind with a typed API client, speech input through local Whisper, and a Telegram bot with approval buttons. It is backed by 605 API tests, 16 front-end tests and 12 Playwright journeys that run on phone and desktop sizes with automated accessibility scans and a scan for leaked secrets, plus 17 written design decisions. Telegram, TickTick, Google Calendar and Ticketmaster are built and tested against simulated services but not yet run live. The screenshot uses made-up demo data, and the code is in a private repository."
   },
   {
+    id: 5,
+    name: "Paper Trading Arena",
+    description: "Think fantasy sports, but the players are trading bots. Seven bots trade pretend money on real stock prices, and every trade comes with a plain-English reason.",
+    date: "November 2026",
+    tech: ["Rust", "Axum", "sqlx", "Python", "FastAPI", "WebSockets", "PostgreSQL", "LISTEN/NOTIFY", "Next.js", "TypeScript", "Alpaca API", "Docker", "Railway", "Neon", "Vercel", "GitHub Actions"],
+    images: ["/trading-arena-placeholder.jpg"],
+    screenshot: "/screenshots/arena-daily.jpg",
+    visualAlt: "The Arena Daily front page with a headline, a leaderboard of trading bots and a feed of recent trades with reasons",
+    details: "Built an event-driven paper-trading platform end to end. Python workers ingest live Alpaca bars into Postgres, seven rule-based bots (including a moving-average crossover, a mean-reverting Rubber Band, a Breakout and an Index benchmark) turn them into signals, and a Rust (Axum, sqlx, rust_decimal) execution service applies the risk rules and records each fill, position and cash change in a single database transaction. It is idempotent and refuses to start unless it points at Alpaca's paper endpoint. Plain Postgres LISTEN/NOTIFY streams bar, trade and equity events to a FastAPI WebSocket gateway, so there is no Redis or Kafka. The Next.js front end is laid out as a daily newspaper: a leaderboard (The Form), a trade feed with the reason behind every trade (The Wire), and a backtester (The Handicapper's Desk) that runs the same pure strategy functions as the live workers. Deployed as five Railway services with a Neon database and a Vercel front end, with CI running the Python, Rust and TypeScript tests.",
+    github: "https://github.com/fonseca04Lenin/bot-trading-arena",
+    live: "https://bot-trading-arena.vercel.app"
+  },
+  {
+    id: 1,
+    name: "Stock Watchlist",
+    description: "A website for keeping an eye on stocks: live prices that update on their own, price alerts, news, and an AI assistant you can ask questions.",
+    date: "April 2024 - Present",
+    tech: ["Python", "Flask", "React", "TypeScript", "WebSockets", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Stripe", "REST APIs", "Railway", "Vercel", "Gunicorn"],
+    images: ["/stock-app-placeholder.jpg"],
+    screenshot: "/screenshots/stock-sage.jpg",
+    visualAlt: "Stock Sage home screen with live index prices, an S&P 500 chart and AI research tools",
+    details: "Started in 2024 as a small Python app and rebuilt in 2026 into a full-stack product. A Flask API pulls live prices from five or more market data APIs with automatic fallback and pushes them to a React and TypeScript front end over WebSockets. Users sign in with Firebase, keep a watchlist in Firestore, set price alerts, read market and company news, and ask an LLM-powered advisor about a stock. Paid subscriptions run through Stripe, and an automated test suite covers the back end. The front end is deployed on Vercel and the API on Railway.",
+    github: "https://github.com/fonseca04Lenin/Project-2",
+    live: "https://www.aistocksage.com/"
+  },
+  {
     id: 13,
     name: "Omaha Weather Notifier",
     description: "Sends the Omaha weather to my phone at 6 AM, noon and 5 PM, with storm warnings and a tip on what to wear.",
@@ -69,32 +95,6 @@ const projects = [
     details: "I wanted to see my road trips the way I remember them, so I built a Node.js script that parses my Google Maps Timeline export, runs a point-in-polygon test on the raw GPS points against the NPS boundary polygons of all 63 US national parks, and groups the visits into trips. It found 8 national parks, 20 nature landmarks and 4 other stops across 2 road trips covering about 4,500 miles. Visits from before Timeline existed I dated from photo locations in Google Photos. The script simplifies each route, trims it near home for privacy, and writes everything to a JSON file the map reads; the raw location export never leaves my computer, and hand corrections live in a separate overrides file. On the front end, the map is MapLibre GL JS with Esri World Imagery, AWS terrain elevation tiles, hillshading and sky, so mountains and canyons stand up in 3D. Each place is a low-poly three.js model rendered in a custom WebGL layer, TopoJSON draws the state borders, D3.js handles date formatting, and a soundtrack is synthesized live with the Web Audio API. Clicking a pin flies the camera down into the terrain, shows the visit date and trip day, and draws that trip's route across the landscape. It's a static site deployed on Vercel.",
     github: "https://github.com/fonseca04Lenin/parks-ive-wandered",
     live: "https://parks-ive-wandered.vercel.app"
-  },
-  {
-    id: 5,
-    name: "Paper Trading Arena",
-    description: "Think fantasy sports, but the players are trading bots. Seven bots trade pretend money on real stock prices, and every trade comes with a plain-English reason.",
-    date: "November 2026",
-    tech: ["Rust", "Axum", "sqlx", "Python", "FastAPI", "WebSockets", "PostgreSQL", "LISTEN/NOTIFY", "Next.js", "TypeScript", "Alpaca API", "Docker", "Railway", "Neon", "Vercel", "GitHub Actions"],
-    images: ["/trading-arena-placeholder.jpg"],
-    screenshot: "/screenshots/arena-daily.jpg",
-    visualAlt: "The Arena Daily front page with a headline, a leaderboard of trading bots and a feed of recent trades with reasons",
-    details: "Built an event-driven paper-trading platform end to end. Python workers ingest live Alpaca bars into Postgres, seven rule-based bots (including a moving-average crossover, a mean-reverting Rubber Band, a Breakout and an Index benchmark) turn them into signals, and a Rust (Axum, sqlx, rust_decimal) execution service applies the risk rules and records each fill, position and cash change in a single database transaction. It is idempotent and refuses to start unless it points at Alpaca's paper endpoint. Plain Postgres LISTEN/NOTIFY streams bar, trade and equity events to a FastAPI WebSocket gateway, so there is no Redis or Kafka. The Next.js front end is laid out as a daily newspaper: a leaderboard (The Form), a trade feed with the reason behind every trade (The Wire), and a backtester (The Handicapper's Desk) that runs the same pure strategy functions as the live workers. Deployed as five Railway services with a Neon database and a Vercel front end, with CI running the Python, Rust and TypeScript tests.",
-    github: "https://github.com/fonseca04Lenin/bot-trading-arena",
-    live: "https://bot-trading-arena.vercel.app"
-  },
-  {
-    id: 1,
-    name: "Stock Watchlist",
-    description: "A website for keeping an eye on stocks: live prices that update on their own, price alerts, news, and an AI assistant you can ask questions.",
-    date: "April 2024 - Present",
-    tech: ["Python", "Flask", "React", "TypeScript", "WebSockets", "Firebase", "Firestore", "Yahoo Finance API", "Alpaca API", "Google Gemini AI", "Stripe", "REST APIs", "Railway", "Vercel", "Gunicorn"],
-    images: ["/stock-app-placeholder.jpg"],
-    screenshot: "/screenshots/stock-sage.jpg",
-    visualAlt: "Stock Sage home screen with live index prices, an S&P 500 chart and AI research tools",
-    details: "Started in 2024 as a small Python app and rebuilt in 2026 into a full-stack product. A Flask API pulls live prices from five or more market data APIs with automatic fallback and pushes them to a React and TypeScript front end over WebSockets. Users sign in with Firebase, keep a watchlist in Firestore, set price alerts, read market and company news, and ask an LLM-powered advisor about a stock. Paid subscriptions run through Stripe, and an automated test suite covers the back end. The front end is deployed on Vercel and the API on Railway.",
-    github: "https://github.com/fonseca04Lenin/Project-2",
-    live: "https://www.aistocksage.com/"
   },
   {
     id: 12,
@@ -1086,10 +1086,10 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
               About Me
             </h2>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ddd' }}>
-              I'm Elvin Fonseca, a recent graduate of the University of Nebraska Omaha (December 2026) with a Bachelor's degree in Computer Science and a Bachelor's degree in Artificial Intelligence, and a deep passion for software engineering. I love turning ideas into real world solutions — whether it's building full stack apps, exploring new technologies, or contributing to projects that make people's lives easier.
+              Hi, I'm Elvin. I just finished two degrees at the University of Nebraska Omaha, in Computer Science and Artificial Intelligence (December 2026), and I'm looking for my first full-time software or AI engineering role. I like building things I'd actually use: a private assistant that runs on my own computer, a league of trading bots, a 3D map of every national park I've visited.
             </p>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ddd', marginTop: '16px' }}>
-              I've worked with everything from mobile development to cloud tools, and I'm always eager to learn, improve, and make an impact. My goal is simple: to grow as a developer and help build software that matters.
+              Working in IT, including at the largest school system in Omaha, taught me what it takes to keep technology working for thousands of people, and I bring that care to the software I write. I'm happy to be the newest person on a team, I ask a lot of questions, and I enjoy explaining how things work in plain words. If you're building something interesting, I'd love to hear about it.
             </p>
           </div>
         </div>
@@ -1405,11 +1405,11 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
                 </p>
                 <div style={{ height: '1px', background: 'linear-gradient(90deg, rgba(196,30,58,0.25), transparent)', marginBottom: '14px' }} />
                 <p style={{ color: '#7a6a5a', fontSize: '0.8rem', fontStyle: 'italic', marginBottom: '12px', lineHeight: '1.55' }}>
-                  Primary technology point of contact for a school building within Omaha Public Schools — managing infrastructure and device operations that support 500+ students and staff daily.
+                  I work for the largest school system in Omaha, Nebraska, managing a fleet of more than 50,000 devices. Primary technology point of contact for one school building, supporting 500+ students and staff daily.
                 </p>
                 <ul style={{ color: '#b0a090', fontSize: '0.86rem', lineHeight: '1.65', paddingLeft: 0, listStyle: 'none' }}>
                   {[
-                    'Deploy, configure, and maintain Windows/macOS endpoints, tablets, and network peripherals across a 500+ user fleet.',
+                    'Deploy, configure, and maintain Windows/macOS endpoints, tablets, and network peripherals within a district fleet of more than 50,000 devices.',
                     'Diagnose and resolve hardware/software failures using root-cause analysis, minimizing device downtime.',
                     'Manage hardware and software asset inventory, tracking lifecycle and optimizing resource allocation.',
                     'Maintain secure, up-to-date computing environments by applying patches, updates, and infrastructure improvements.',
@@ -1590,7 +1590,7 @@ const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
                   </div>
                   <div className="project-item-meta">
                     <span>{String(i + 1).padStart(2, '0')}</span>
-                    <span>{project.date}</span>
+                    <span>{i < 3 ? 'Featured · ' : ''}{project.date}</span>
                   </div>
                   <h3 className="project-item-title">
                     <button type="button" onClick={() => openProject(project)}>
