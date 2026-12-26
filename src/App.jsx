@@ -6,6 +6,16 @@ import './App.css'
 
 const projects = [
   {
+    id: 16,
+    name: "ALFRED — Private AI Assistant",
+    description: "A personal assistant that runs an open-source AI model on my own Mac, so my calendar, money and notes never leave it. It plans my free time, tracks bills and goals, and answers from my own documents, and in testing it picked the right one of its 20 tools 57 times out of 57.",
+    date: "December 2026",
+    tech: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Ollama", "qwen3:8b", "Tool calling", "RAG", "Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright", "pytest", "Telegram Bot API", "Whisper", "OAuth 2"],
+    screenshot: "/screenshots/alfred-ask.jpg",
+    visualAlt: "ALFRED's Ask screen, using made-up demo data: a question about Saturday and three numbered options with times, places and prices",
+    details: "ALFRED is a single-user assistant I designed and built end to end. It plans outings around my calendar, budget and travel limit, builds a morning brief, tracks job postings, bills and goals, and answers questions from my own notes and PDFs with the file and page cited. The model, qwen3:8b through Ollama, runs on a 16 GB Mac; an optional cloud model sits behind a monthly spending cap and only ever sees questions with nothing private in them. If the cloud refuses or the cap is reached, the local model answers instead and says why. The AI works through 20 typed tools such as find time on my calendar, check whether I can afford something, and show what I owe next. Anything that changes data first shows a confirmation card, and text from web pages or documents is treated as information, never as instructions. I wrote a benchmark that checks the model on every tool. Latest run: the right tool 57 of 57 times, valid arguments 57 of 57, 0 of 9 invented facts, 0 of 9 obeyed a hostile web page, and a median answer in 4.6 seconds. The benchmark also found two real faults, which I fixed: the model said it had remembered something without actually saving it (0 of 12 correct), and a tool was hidden from a question that needed it. Sending each question only the tools for its topic cut the prompt by a third, from 2,067 to 1,376 tokens. The back end is about 18,700 lines of Python 3.13 with FastAPI and PostgreSQL: 132 API operations, 13 database migrations and a database-backed job queue. The front end is about 11,000 lines of Next.js 16, React 19 and Tailwind with a typed API client, speech input through local Whisper, and a Telegram bot with approval buttons. It is backed by 605 API tests, 16 front-end tests and 12 Playwright journeys that run on phone and desktop sizes with automated accessibility scans and a scan for leaked secrets, plus 17 written design decisions. Telegram, TickTick, Google Calendar and Ticketmaster are built and tested against simulated services but not yet run live. The screenshot uses made-up demo data, and the code is in a private repository."
+  },
+  {
     id: 13,
     name: "Omaha Weather Notifier",
     description: "Sends the Omaha weather to my phone at 6 AM, noon and 5 PM, with storm warnings and a tip on what to wear.",
